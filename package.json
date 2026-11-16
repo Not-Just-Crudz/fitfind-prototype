@@ -1,0 +1,21 @@
+{
+  "name": "fitfind-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-Powered Local Fashion Marketplace connecting Cairo shoppers with nearby clothing stores through computer vision virtual try-on, branch-level stock sync, and unmet demand intelligence.",
+  "scripts": {
+    "dev": "npm --prefix fitfind-app run dev",
+    "build": "npm --prefix fitfind-app run build",
+    "preview": "npm --prefix fitfind-app run preview"
+  },
+  "keywords": [
+    "fashion",
+    "marketplace",
+    "virtual-try-on",
+    "ai",
+    "retail",
+    "hackathon",
+    "cairo"
+  ],
+  "author": "Not-Just-Crudz"
+}
