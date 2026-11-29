@@ -198,7 +198,7 @@ function renderAdminDemos(state) {
                   <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold uppercase ${statusStyle}">${escapeHtml(req.status)}</span>
                 </div>
                 <div class="text-xs text-slate-600">
-                  Contact: <strong class="text-slate-900">${escapeHtml(req.contactName)}</strong> (${escapeHtml(req.email)}) · ${req.branchCount} Branches · POS: ${escapeHtml(req.existingPosErp)}
+                  Contact: <strong class="text-slate-900">${escapeHtml(req.contactName)}</strong> (${escapeHtml(req.email)}) · Location: <strong class="text-slate-900">${escapeHtml(req.location || (req.cities ? req.cities.join(', ') : 'Cairo'))}</strong> · ${req.branchCount} Branches · POS: ${escapeHtml(req.existingPosErp)}
                 </div>
                 ${req.inviteToken ? `<div class="inline-block px-3 py-1 rounded-lg bg-slate-50 border border-slate-200 font-mono text-[11px] text-indigo-700">Owner Invite Token: <strong>${escapeHtml(req.inviteToken)}</strong></div>` : ''}
               </div>

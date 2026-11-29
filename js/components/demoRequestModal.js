@@ -42,6 +42,22 @@ export function renderDemoRequestModal(state) {
 
           <div class="grid grid-cols-2 gap-3">
             <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">City / Area (Location)</label>
+              <input name="location" required placeholder="e.g. Nasr City, Cairo" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Product Category</label>
+              <select name="productCategory" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs">
+                <option value="Streetwear & Casual">Streetwear & Casual</option>
+                <option value="Men's & Women's Essentials">Men's & Women's Essentials</option>
+                <option value="Footwear & Accessories">Footwear & Accessories</option>
+                <option value="Formal & Tailored">Formal & Tailored</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
               <label class="block text-[11px] font-bold text-slate-700 mb-1">Number of Branches</label>
               <input name="branchCount" type="number" min="1" value="3" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs" />
             </div>
@@ -76,14 +92,16 @@ export function bindDemoRequestEvents(root) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const fd = new FormData(form);
+      const location = fd.get('location') || 'Cairo';
       store.submitDemoRequest({
         businessName: fd.get('businessName'),
         contactName: fd.get('contactName'),
         email: fd.get('email'),
         phone: fd.get('phone'),
-        businessType: 'Local Fashion Retailer',
+        businessType: fd.get('productCategory') || 'Local Fashion Retailer',
         branchCount: Number(fd.get('branchCount')) || 1,
-        cities: ['Cairo'],
+        location,
+        cities: [location],
         existingPosErp: fd.get('existingPosErp'),
         supportsDelivery: true,
         notes: fd.get('notes') || ''

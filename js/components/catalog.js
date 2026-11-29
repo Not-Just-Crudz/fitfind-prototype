@@ -137,9 +137,8 @@ export function renderCatalog(state) {
               <button
                 data-action="filter-size"
                 data-size="${sz}"
-                class="flex-1 py-1 rounded-lg text-[11px] font-bold transition-colors ${
-                  catalogSizeFilter === sz ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'
-                }"
+                class="flex-1 py-1 rounded-lg text-[11px] font-bold transition-colors ${catalogSizeFilter === sz ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'
+    }"
               >${sz === 'all' ? 'All' : sz}</button>
             `).join('')}
           </div>
@@ -161,21 +160,20 @@ export function renderCatalog(state) {
 
         <div class="flex items-center gap-2 overflow-x-auto pb-1">
           ${CATEGORIES.map(cat => {
-            const active = catalogCategory === cat.id && !visualSearchActive;
-            return `
+      const active = catalogCategory === cat.id && !visualSearchActive;
+      return `
               <button
                 data-action="filter-category"
                 data-category="${cat.id}"
-                class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
-                  active
-                    ? 'bg-slate-900 text-white shadow-sm'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300'
-                }"
+                class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${active
+          ? 'bg-slate-900 text-white shadow-sm'
+          : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300'
+        }"
               >
                 ${escapeHtml(cat.name)}
               </button>
             `;
-          }).join('')}
+    }).join('')}
         </div>
       </div>
 
@@ -197,15 +195,15 @@ export function renderCatalog(state) {
         ` : `
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             ${filtered.map(product => {
-              const avail = getNeighborhoodAvailability(product);
-              const isCompared = compareProductIds.includes(product.id);
-              const stockBadge = avail.nearbyStock > 0
-                ? `<span class="badge-clean bg-emerald-50 text-emerald-700 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>In Stock in ${escapeHtml(customerNeighborhood)}</span>`
-                : avail.totalStock > 0
-                ? `<span class="badge-clean bg-amber-50 text-amber-700 border border-amber-200">In Other Cairo Branches</span>`
-                : `<span class="badge-clean bg-rose-50 text-rose-700 border border-rose-200">Sold Out</span>`;
+      const avail = getNeighborhoodAvailability(product);
+      const isCompared = compareProductIds.includes(product.id);
+      const stockBadge = avail.nearbyStock > 0
+        ? `<span class="badge-clean bg-emerald-50 text-emerald-700 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>In Stock in ${escapeHtml(customerNeighborhood)}</span>`
+        : avail.totalStock > 0
+          ? `<span class="badge-clean bg-amber-50 text-amber-700 border border-amber-200">In Other Cairo Branches</span>`
+          : `<span class="badge-clean bg-rose-50 text-rose-700 border border-rose-200">Sold Out</span>`;
 
-              return `
+      return `
                 <div class="group bg-white rounded-2xl border ${isCompared ? 'border-indigo-500 ring-1 ring-indigo-500' : 'border-slate-200/90 hover:border-slate-300'} overflow-hidden transition-all hover:shadow-md flex flex-col">
                   <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden cursor-pointer" data-action="open-product" data-product-id="${product.id}">
                     <img
@@ -219,9 +217,8 @@ export function renderCatalog(state) {
                       data-action="toggle-compare"
                       data-product-id="${product.id}"
                       onclick="event.stopPropagation()"
-                      class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[10px] font-bold border transition-colors ${
-                        isCompared ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white/95 text-slate-700 border-slate-200 hover:bg-slate-900 hover:text-white'
-                      }"
+                      class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[10px] font-bold border transition-colors ${isCompared ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white/95 text-slate-700 border-slate-200 hover:bg-slate-900 hover:text-white'
+        }"
                     >
                       ${isCompared ? '✓ Comparing' : '+ Compare'}
                     </button>
@@ -284,7 +281,7 @@ export function renderCatalog(state) {
                   </div>
                 </div>
               `;
-            }).join('')}
+    }).join('')}
           </div>
         `}
       </div>
