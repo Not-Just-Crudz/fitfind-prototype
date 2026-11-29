@@ -39,8 +39,14 @@ export function renderCatalog(state) {
     return true;
   });
 
-  // AI Recommended products (exclude currently viewed first item or show complementary)
-  const recommended = products.filter(p => !state.viewedProductIds.includes(p.id)).slice(0, 3);
+  // AI Recommended products (prioritize customer preferences if set!)
+  const prefs = state.customerUser?.preferences;
+  let recommended = products.filter(p => !state.viewedProductIds.includes(p.id));
+  if (prefs && prefs.categories?.length) {
+    const prefMatches = recommended.filter(p => prefs.categories.includes(p.category));
+    if (prefMatches.length > 0) recommended = prefMatches;
+  }
+  recommended = recommended.slice(0, 3);
 
   function getNeighborhoodAvailability(product) {
     const storeObj = stores.find(s => s.id === product.storeId);
@@ -288,11 +294,22 @@ export function renderCatalog(state) {
 
       <!-- AI Personalized Recommendations Strip -->
       <div class="pt-8 border-t border-slate-100 space-y-4">
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between flex-wrap gap-2">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600">AI Personalized Discovery</span>
-            <h2 class="font-display text-lg font-bold text-slate-900">Recommended Based on Your Activity</h2>
+            <h2 class="font-display text-lg font-bold text-slate-900">
+              ${prefs ? `Recommended for ${escapeHtml(state.customerUser.name.split(' ')[0])}` : 'Recommended Based on Your Activity'}
+            </h2>
           </div>
+          ${prefs ? `
+            <button data-action="open-preferences-modal" class="px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-[11px] font-semibold text-indigo-700 hover:bg-indigo-100">
+              Sizes: ${escapeHtml(prefs.sizes.join('/'))} · ${escapeHtml(prefs.styles[0] || 'Custom')} · Edit
+            </button>
+          ` : `
+            <button data-action="open-auth-modal" class="text-xs font-semibold text-indigo-600 hover:underline">
+              Sign up to set style preferences →
+            </button>
+          `}
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           ${recommended.map(p => `

@@ -11,6 +11,7 @@ import { renderTrackerModal } from './components/trackerModal.js';
 import { renderRetailerDashboard, bindRetailerEvents, sendCopilotMessage, importSampleCsv } from './components/retailerDashboard.js';
 import { renderAdminDashboard } from './components/adminDashboard.js';
 import { renderDemoRequestModal, bindDemoRequestEvents } from './components/demoRequestModal.js';
+import { renderAuthModal, renderPreferencesModal, bindAuthAndPrefsEvents } from './components/authAndPrefsModal.js';
 import { showToast } from './utils.js';
 
 const appRoot = document.getElementById('app');
@@ -39,6 +40,8 @@ function render() {
     ${renderCheckoutModal(state)}
     ${renderTrackerModal(state)}
     ${renderDemoRequestModal(state)}
+    ${renderAuthModal(state)}
+    ${renderPreferencesModal(state)}
   `;
 
   bindNavbarEvents(appRoot);
@@ -49,6 +52,7 @@ function render() {
   if (state.reservationContext) bindReservationEvents(appRoot);
   if (state.isCheckoutOpen) bindCheckoutEvents(appRoot);
   if (state.isDemoRequestOpen) bindDemoRequestEvents(appRoot);
+  if (state.isAuthModalOpen || state.isPreferencesModalOpen) bindAuthAndPrefsEvents(appRoot);
 }
 
 appRoot.addEventListener('click', (e) => {
@@ -335,6 +339,27 @@ appRoot.addEventListener('click', (e) => {
 
     case 'reset-demo-data':
       store.resetDemoData();
+      break;
+
+    // Customer Sign-Up & First-Time Preferences
+    case 'open-auth-modal':
+      store.setState({ isAuthModalOpen: true });
+      break;
+
+    case 'close-auth-modal':
+      store.setState({ isAuthModalOpen: false });
+      break;
+
+    case 'open-preferences-modal':
+      store.setState({ isPreferencesModalOpen: true });
+      break;
+
+    case 'close-preferences-modal':
+      store.setState({ isPreferencesModalOpen: false });
+      break;
+
+    case 'sign-out-customer':
+      store.signOutCustomer();
       break;
   }
 });

@@ -22,7 +22,8 @@ const STORAGE_KEYS = {
   NOTIFICATIONS: 'fitfind_v3_notifications',
   QUESTIONS: 'fitfind_v3_questions',
   COMMISSIONS: 'fitfind_v3_commissions',
-  DISPUTES: 'fitfind_v3_disputes'
+  DISPUTES: 'fitfind_v3_disputes',
+  CUSTOMER_USER: 'fitfind_v3_customer_user'
 };
 
 function loadFromStorage(key, fallback) {
@@ -168,7 +169,9 @@ class FitFindStore {
     this.state = {
       persona: 'landing', // 'landing' | 'customer' | 'retailer' | 'admin'
       customerNeighborhood: 'Nasr City',
-      customerUser: { name: 'Omar Khaled', email: 'omar@cairo.eg', phone: '+20 100 554 3322', signedIn: true },
+      customerUser: loadFromStorage(STORAGE_KEYS.CUSTOMER_USER, null),
+      isAuthModalOpen: false,
+      isPreferencesModalOpen: false,
       catalogCategory: 'all',
       catalogSearch: '',
       catalogSizeFilter: 'all',
@@ -748,6 +751,63 @@ class FitFindStore {
     this.state.disputes = disputes;
     saveToStorage(STORAGE_KEYS.DISPUTES, disputes);
     this.addNotification('Dispute Resolved', 'Commission adjustment & dispute closed.', 'success');
+    this.notify();
+  }
+
+  // First-time Customer Sign-Up & Preferences
+  registerCustomer({ name, email, phone }) {
+    const user = {
+      name,
+      email,
+      phone,
+      signedIn: true,
+      hasCompletedPreferences: false,
+      preferences: null
+    };
+    this.state.customerUser = user;
+    saveToStorage(STORAGE_KEYS.CUSTOMER_USER, user);
+    this.state.isAuthModalOpen = false;
+    // Trigger the preferences pop-up immediately on first sign-up!
+    this.state.isPreferencesModalOpen = true;
+    this.addNotification('Account Created', `Welcome to FitFind, ${name}! Tell us your style preferences.`, 'success');
+    this.notify();
+  }
+
+  saveCustomerPreferences(preferences) {
+    const current = this.state.customerUser || {
+      name: 'Cairo Shopper',
+      email: 'shopper@cairo.eg',
+      phone: '+20 100 000 0000',
+      signedIn: true
+    };
+    const updatedUser = {
+      ...current,
+      hasCompletedPreferences: true,
+      preferences
+    };
+    this.state.customerUser = updatedUser;
+    saveToStorage(STORAGE_KEYS.CUSTOMER_USER, updatedUser);
+
+    if (preferences.neighborhood) {
+      this.state.customerNeighborhood = preferences.neighborhood;
+    }
+    if (preferences.maxBudgetEgp) {
+      this.state.catalogMaxPrice = preferences.maxBudgetEgp;
+    }
+
+    this.state.isPreferencesModalOpen = false;
+    if (this.state.persona === 'landing') {
+      this.state.persona = 'customer';
+    }
+    fireConfetti();
+    this.addNotification('Preferences Saved', 'Your FitFind catalog and AI recommendations are now personalized.', 'success');
+    this.notify();
+  }
+
+  signOutCustomer() {
+    this.state.customerUser = null;
+    localStorage.removeItem(STORAGE_KEYS.CUSTOMER_USER);
+    this.addNotification('Signed Out', 'You are now browsing as a guest.', 'info');
     this.notify();
   }
 

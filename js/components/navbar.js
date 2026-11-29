@@ -119,6 +119,33 @@ export function renderNavbar(state) {
 
             ${state.isNotificationsOpen ? renderNotificationsDropdown(state) : ''}
           </div>
+
+          <!-- Customer Account / Sign Up -->
+          ${state.customerUser ? `
+            <div class="flex items-center gap-1.5">
+              <button
+                data-action="open-preferences-modal"
+                class="px-3 py-1.5 rounded-lg border border-indigo-200 bg-indigo-50/60 hover:bg-indigo-100/70 text-xs font-semibold text-indigo-700 transition-colors"
+                title="Edit Style Preferences"
+              >
+                ${escapeHtml(state.customerUser.name.split(' ')[0])} · Prefs
+              </button>
+              <button
+                data-action="sign-out-customer"
+                class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 text-xs"
+                title="Sign Out"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+              </button>
+            </div>
+          ` : `
+            <button
+              data-action="open-auth-modal"
+              class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors"
+            >
+              Sign Up
+            </button>
+          `}
         </div>
       </div>
 
