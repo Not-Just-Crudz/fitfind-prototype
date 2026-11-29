@@ -3,7 +3,7 @@ import { store } from './store.js';
 import { renderNavbar, bindNavbarEvents } from './components/navbar.js';
 import { renderLanding } from './components/landing.js';
 import { renderCatalog, bindCatalogEvents } from './components/catalog.js';
-import { renderProductModal, setSelectedProductVariant } from './components/productModal.js';
+import { renderProductModal, setSelectedProductVariant, bindProductModalEvents } from './components/productModal.js';
 import { renderTryOnModal, handleTryOnAction, bindTryOnEvents, resetTryOnState } from './components/tryon.js';
 import { renderReservationModal, bindReservationEvents, resetReservationModal } from './components/reservationModal.js';
 import { renderCartDrawer, renderCheckoutModal, bindCheckoutEvents } from './components/checkoutModal.js';
@@ -11,6 +11,7 @@ import { renderTrackerModal } from './components/trackerModal.js';
 import { renderRetailerDashboard, bindRetailerEvents, sendCopilotMessage, importSampleCsv } from './components/retailerDashboard.js';
 import { renderAdminDashboard } from './components/adminDashboard.js';
 import { renderDemoRequestModal, bindDemoRequestEvents } from './components/demoRequestModal.js';
+import { showToast } from './utils.js';
 
 const appRoot = document.getElementById('app');
 
@@ -40,17 +41,16 @@ function render() {
     ${renderDemoRequestModal(state)}
   `;
 
-  // Bind component-specific input/form/drag events
   bindNavbarEvents(appRoot);
   if (state.persona === 'customer') bindCatalogEvents(appRoot);
   if (state.persona === 'retailer') bindRetailerEvents(appRoot);
+  if (state.selectedProductId) bindProductModalEvents(appRoot);
   if (state.tryOnProductId) bindTryOnEvents(appRoot);
   if (state.reservationContext) bindReservationEvents(appRoot);
   if (state.isCheckoutOpen) bindCheckoutEvents(appRoot);
   if (state.isDemoRequestOpen) bindDemoRequestEvents(appRoot);
 }
 
-// Global Event Delegation for all [data-action] buttons
 appRoot.addEventListener('click', (e) => {
   const target = e.target.closest('[data-action]');
   if (!target) return;
@@ -82,9 +82,9 @@ appRoot.addEventListener('click', (e) => {
       store.clearAllNotifications();
       break;
 
-    // Catalog Filters
+    // Catalog Filters, Visual Search & Compare
     case 'filter-category':
-      store.setState({ catalogCategory: target.dataset.category });
+      store.setState({ catalogCategory: target.dataset.category, visualSearchActive: false });
       break;
 
     case 'filter-size':
@@ -96,15 +96,51 @@ appRoot.addEventListener('click', (e) => {
         catalogCategory: 'all',
         catalogSearch: '',
         catalogSizeFilter: 'all',
-        catalogMaxPrice: 1500
+        catalogMaxPrice: 1500,
+        visualSearchActive: false
       });
+      break;
+
+    case 'toggle-compare':
+      store.toggleCompareProduct(target.dataset.productId);
+      break;
+
+    case 'open-compare-modal':
+      store.setState({ isCompareModalOpen: true });
+      break;
+
+    case 'close-compare-modal':
+      store.setState({ isCompareModalOpen: false });
+      break;
+
+    case 'clear-compare':
+      store.setState({ compareProductIds: [], isCompareModalOpen: false });
+      break;
+
+    case 'open-visual-search':
+      store.setState({ isVisualSearchOpen: true });
+      break;
+
+    case 'close-visual-search':
+      store.setState({ isVisualSearchOpen: false });
+      break;
+
+    case 'run-sample-visual-search':
+      store.setState({ isVisualSearchOpen: false, visualSearchActive: true });
+      showToast('AI Visual Match Found', 'Matched 4 visually similar streetwear items in Cairo stores.', 'success');
+      break;
+
+    case 'clear-visual-search':
+      store.setState({ visualSearchActive: false });
       break;
 
     // Product Modal
     case 'open-product':
+      store.recordProductView(target.dataset.productId);
       store.setState({
         selectedProductId: target.dataset.productId,
-        tryOnProductId: null
+        tryOnProductId: null,
+        isCompareModalOpen: false
       });
       break;
 
@@ -232,6 +268,14 @@ appRoot.addEventListener('click', (e) => {
       store.updateReservationStatus(target.dataset.id, target.dataset.status);
       break;
 
+    case 'open-record-sale':
+      store.setState({ recordingSaleForReservationId: target.dataset.id });
+      break;
+
+    case 'close-record-sale':
+      store.setState({ recordingSaleForReservationId: null });
+      break;
+
     case 'update-order-status':
       store.updateOrderStatus(target.dataset.id, target.dataset.status);
       break;
@@ -252,7 +296,15 @@ appRoot.addEventListener('click', (e) => {
       importSampleCsv();
       break;
 
-    // Admin & Demo Requests
+    case 'toggle-store-sub':
+      store.toggleSubscriptionTier(target.dataset.storeId);
+      break;
+
+    // Admin Dashboard Actions
+    case 'set-admin-tab':
+      store.setState({ adminTab: target.dataset.tab });
+      break;
+
     case 'open-demo-request':
       store.setState({ isDemoRequestOpen: true });
       break;
@@ -269,12 +321,23 @@ appRoot.addEventListener('click', (e) => {
       store.rejectDemoRequest(target.dataset.id);
       break;
 
+    case 'settle-commission':
+      store.settleCommission(target.dataset.id);
+      break;
+
+    case 'reverse-commission':
+      store.reverseCommission(target.dataset.id);
+      break;
+
+    case 'resolve-dispute':
+      store.resolveDispute(target.dataset.id);
+      break;
+
     case 'reset-demo-data':
       store.resetDemoData();
       break;
   }
 });
 
-// Subscribe to store updates and perform initial render
 store.subscribe(render);
 render();

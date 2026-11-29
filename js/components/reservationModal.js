@@ -25,7 +25,7 @@ export function renderReservationModal(state) {
         <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600">Journey A · Reserve & Pick Up</span>
-            <h3 class="text-base font-bold text-slate-900">${createdReservation ? 'Pickup Pass Ready' : 'Hold Item in Store'}</h3>
+            <h3 class="text-base font-bold text-slate-900">${createdReservation ? 'Reservation Request Submitted' : 'Request In-Store Reservation'}</h3>
           </div>
           <button data-action="close-reservation-modal" class="p-2 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-700">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -34,17 +34,16 @@ export function renderReservationModal(state) {
 
         ${createdReservation ? `
           <div class="p-6 text-center space-y-5">
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-              Reserved for 24 Hours · No Payment Needed
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800">
+              Status: PENDING · Awaiting Branch Staff Confirmation
             </div>
 
-            <div class="flex flex-col items-center justify-center py-2">
-              ${generateQrSvg(createdReservation.code, 168)}
+            <div class="flex flex-col items-center justify-center py-1">
+              ${generateQrSvg(createdReservation.code, 160)}
               <div class="mt-3 font-mono text-lg font-bold tracking-widest text-slate-900 bg-slate-100 px-4 py-1.5 rounded-xl border border-slate-200">
                 ${escapeHtml(createdReservation.code)}
               </div>
-              <p class="text-[11px] text-slate-500 mt-1.5">Show this QR pass at the cashier desk to collect your item</p>
+              <p class="text-[11px] text-slate-500 mt-1.5">Single-use QR token. Present at ${escapeHtml(createdReservation.branchName)} once status is Ready.</p>
             </div>
 
             <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 text-left space-y-2 text-xs">
@@ -53,22 +52,18 @@ export function renderReservationModal(state) {
                 <span class="font-bold text-slate-900">${escapeHtml(createdReservation.branchName)}</span>
               </div>
               <div class="flex justify-between">
-                <span class="text-slate-500">Address:</span>
-                <span class="font-medium text-slate-700 text-right max-w-[230px]">${escapeHtml(createdReservation.branchAddress)}</span>
-              </div>
-              <div class="flex justify-between">
                 <span class="text-slate-500">Pickup Slot:</span>
                 <span class="font-bold text-indigo-600">${escapeHtml(createdReservation.pickupDate)} · ${escapeHtml(createdReservation.pickupTimeSlot)}</span>
               </div>
               <div class="flex justify-between pt-1.5 border-t border-slate-200">
-                <span class="text-slate-500">Pay in Store:</span>
+                <span class="text-slate-500">Pay Retailer In-Store:</span>
                 <span class="font-bold text-slate-900">${formatEgp(createdReservation.priceEgp)}</span>
               </div>
             </div>
 
             <div class="flex gap-2.5">
               <button data-action="open-tracker" class="flex-1 py-3 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">
-                View Active Passes
+                Track Reservation Lifecycle
               </button>
               <button data-action="close-reservation-modal" class="px-5 py-3 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50">
                 Done
@@ -107,27 +102,27 @@ export function renderReservationModal(state) {
 
             <div class="space-y-3">
               <div>
-                <label class="block text-[11px] font-bold text-slate-700 mb-1">Your Full Name</label>
-                <input name="customerName" required value="Omar Khaled" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-indigo-500" />
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">Customer Account Name</label>
+                <input name="customerName" required value="${escapeHtml(state.customerUser?.name || 'Omar Khaled')}" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-indigo-500" />
               </div>
               <div class="grid grid-cols-2 gap-3">
                 <div>
                   <label class="block text-[11px] font-bold text-slate-700 mb-1">Mobile Number</label>
-                  <input name="customerPhone" required value="+20 100 554 3322" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-indigo-500" />
+                  <input name="customerPhone" required value="${escapeHtml(state.customerUser?.phone || '+20 100 554 3322')}" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-indigo-500" />
                 </div>
                 <div>
                   <label class="block text-[11px] font-bold text-slate-700 mb-1">Email</label>
-                  <input name="customerEmail" type="email" required value="omar@cairo.eg" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-indigo-500" />
+                  <input name="customerEmail" type="email" required value="${escapeHtml(state.customerUser?.email || 'omar@cairo.eg')}" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-indigo-500" />
                 </div>
               </div>
             </div>
 
-            <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-[11px] text-emerald-800">
-              Free 24-hour reservation. Try it on in-store before paying at checkout.
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 leading-relaxed">
+              Pending requests do not deduct branch inventory until approved by store staff. Pay the retailer directly in-store after trying on.
             </div>
 
             <button type="submit" class="w-full py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition-colors">
-              Generate QR Pickup Pass
+              Submit Reservation Request
             </button>
           </form>
         `}

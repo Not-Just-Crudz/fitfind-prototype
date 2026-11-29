@@ -1,4 +1,4 @@
-// FitFind - Product Detail & Multi-Branch Comparison Modal
+// FitFind - Product Detail, Branch Availability, Maps & Customer Q&A Modal
 import { store } from '../store.js';
 import { formatEgp, escapeHtml } from '../utils.js';
 
@@ -11,13 +11,13 @@ export function renderProductModal(state) {
 
   const storeObj = state.stores.find(s => s.id === product.storeId);
   const branches = storeObj ? storeObj.branches : [];
+  const productQuestions = state.questions.filter(q => q.productId === product.id);
 
   if (!selectedVariantId || !product.variants.some(v => v.id === selectedVariantId)) {
     selectedVariantId = product.variants[0]?.id || null;
   }
   const activeVariant = product.variants.find(v => v.id === selectedVariantId) || product.variants[0];
 
-  // Sort branches so customer's neighborhood comes first, then by distance
   const sortedBranches = [...branches].sort((a, b) => {
     const aMatch = a.neighborhood === state.customerNeighborhood ? -1 : 0;
     const bMatch = b.neighborhood === state.customerNeighborhood ? -1 : 0;
@@ -32,10 +32,13 @@ export function renderProductModal(state) {
         <!-- Header -->
         <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-white">
           <div class="flex items-center gap-2.5">
-            <img src="${escapeHtml(product.storeLogo)}" class="w-7 h-7 rounded-full object-cover border border-slate-200" alt="" />
+            <img src="${escapeHtml(product.storeLogo)}" class="w-8 h-8 rounded-full object-cover border border-slate-200" alt="" />
             <div>
-              <h3 class="text-xs font-bold text-slate-900">${escapeHtml(product.storeName)}</h3>
-              <p class="text-[11px] text-slate-500">Live Multi-Branch Inventory Comparison</p>
+              <div class="flex items-center gap-2">
+                <h3 class="text-xs font-bold text-slate-900">${escapeHtml(product.storeName)}</h3>
+                ${storeObj?.instagram ? `<span class="text-[10px] text-indigo-600 font-semibold">${escapeHtml(storeObj.instagram)}</span>` : ''}
+              </div>
+              <p class="text-[11px] text-slate-500">Live Multi-Branch Inventory & Store Comparison</p>
             </div>
           </div>
           <button data-action="close-product-modal" class="p-2 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-700 transition-colors">
@@ -50,14 +53,16 @@ export function renderProductModal(state) {
             <div class="md:col-span-5 space-y-3">
               <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200 relative">
                 <img src="${escapeHtml(product.imageUrl)}" alt="${escapeHtml(product.name)}" class="w-full h-full object-cover" />
-                <button
-                  data-action="open-tryon"
-                  data-product-id="${product.id}"
-                  class="absolute bottom-3 inset-x-3 py-2.5 rounded-xl bg-slate-900/90 backdrop-blur text-white text-xs font-semibold flex items-center justify-center gap-2 hover:bg-slate-900 transition-all shadow-lg"
-                >
-                  <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
-                  Try On Virtually with AI
-                </button>
+                ${product.tryOnSupported ? `
+                  <button
+                    data-action="open-tryon"
+                    data-product-id="${product.id}"
+                    class="absolute bottom-3 inset-x-3 py-2.5 rounded-xl bg-slate-900/90 backdrop-blur text-white text-xs font-semibold flex items-center justify-center gap-2 hover:bg-slate-900 transition-all shadow-lg"
+                  >
+                    <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                    Try On Virtually with AI
+                  </button>
+                ` : ''}
               </div>
             </div>
 
@@ -118,9 +123,15 @@ export function renderProductModal(state) {
                     return `
                       <div class="p-3.5 rounded-2xl border ${branch.neighborhood === state.customerNeighborhood ? 'border-indigo-200 bg-indigo-50/30' : 'border-slate-200 bg-white'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="space-y-1">
-                          <div class="flex items-center gap-2">
+                          <div class="flex items-center gap-2 flex-wrap">
                             <span class="text-sm font-bold text-slate-900">${escapeHtml(branch.name)}</span>
                             <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-semibold">${escapeHtml(branch.neighborhood)} · ${branch.distanceKm} km</span>
+                            <a
+                              href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(branch.address + ', Cairo')}"
+                              target="_blank"
+                              rel="noopener"
+                              class="text-[10px] font-semibold text-indigo-600 hover:underline"
+                            >Directions ↗</a>
                           </div>
                           <div class="flex items-center gap-3 text-[11px]">
                             <span class="font-bold ${isOut ? 'text-rose-600' : isLow ? 'text-amber-600' : 'text-emerald-600'}">
@@ -166,7 +177,46 @@ export function renderProductModal(state) {
                   }).join('')}
                 </div>
               </div>
+            </div>
+          </div>
 
+          <!-- Customer Questions & Retailer Answers -->
+          <div class="pt-6 border-t border-slate-100 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">Customer Questions & Store Answers</h4>
+                <p class="text-[11px] text-slate-500">Answered directly by ${escapeHtml(product.storeName)} staff</p>
+              </div>
+            </div>
+
+            <form id="product-question-form" class="flex gap-2">
+              <input
+                name="question"
+                required
+                placeholder="Ask about fit, fabric, or branch availability..."
+                class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-indigo-500"
+              />
+              <button type="submit" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800">Ask Store</button>
+            </form>
+
+            <div class="space-y-2.5">
+              ${productQuestions.length === 0 ? `
+                <p class="text-xs text-slate-400">No questions yet. Be the first to ask!</p>
+              ` : productQuestions.map(q => `
+                <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-1.5 text-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-bold text-slate-900">Q: ${escapeHtml(q.question)}</span>
+                    <span class="text-[10px] text-slate-400">${escapeHtml(q.customerName)} · ${escapeHtml(q.createdAt)}</span>
+                  </div>
+                  ${q.answer ? `
+                    <div class="text-slate-700 pl-3 border-l-2 border-indigo-400">
+                      <strong class="text-indigo-700">Store Reply:</strong> ${escapeHtml(q.answer)}
+                    </div>
+                  ` : `
+                    <div class="text-[11px] text-amber-600 font-medium">Awaiting staff reply...</div>
+                  `}
+                </div>
+              `).join('')}
             </div>
           </div>
         </div>
@@ -177,4 +227,17 @@ export function renderProductModal(state) {
 
 export function setSelectedProductVariant(variantId) {
   selectedVariantId = variantId;
+}
+
+export function bindProductModalEvents(root) {
+  const form = root.querySelector('#product-question-form');
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const qText = fd.get('question')?.trim();
+      if (!qText || !store.state.selectedProductId) return;
+      store.submitQuestion(store.state.selectedProductId, store.state.customerUser?.name || 'Guest Shopper', qText);
+    });
+  }
 }

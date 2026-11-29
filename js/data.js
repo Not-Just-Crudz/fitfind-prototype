@@ -1,4 +1,4 @@
-// FitFind - Plain Vanilla JS Mock Data (Cairo Fashion Ecosystem)
+// FitFind - Complete Product Journey Mock Data (Plain Vanilla JS)
 
 export const CAIRO_NEIGHBORHOODS = [
   'Nasr City',
@@ -18,6 +18,8 @@ export const CATEGORIES = [
   { id: 'shoes', name: 'Footwear' }
 ];
 
+export const COMMISSION_RATE = 0.08; // 8% platform commission on actual recorded purchases
+
 export const INITIAL_STORES = [
   {
     id: 'store-urban-cairo',
@@ -25,7 +27,23 @@ export const INITIAL_STORES = [
     tagline: 'Contemporary Egyptian Streetwear & Casual Essentials',
     logo: 'https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=200&q=80',
     ownerEmail: 'karim@urbancairo.eg',
+    instagram: '@urbancairo.eg',
     status: 'active',
+    subscription: {
+      plan: 'Pro Growth',
+      tier: 'pro',
+      priceEgp: 1200,
+      billingCycle: 'Monthly',
+      status: 'active',
+      renewsAt: 'Dec 28, 2026',
+      features: ['Featured Store Placement', 'AI Demand Forecasting', 'AI Retail Assistant', 'Unlimited POS Sync']
+    },
+    staff: [
+      { id: 'stf-1', name: 'Karim Mansour', email: 'karim@urbancairo.eg', role: 'Owner', branchAccess: 'All Branches', status: 'Active' },
+      { id: 'stf-2', name: 'Nourhan Adel', email: 'nourhan@urbancairo.eg', role: 'Manager', branchAccess: 'Citystars Branch', status: 'Active' },
+      { id: 'stf-3', name: 'Tarek Zaki', email: 'tarek@urbancairo.eg', role: 'Staff', branchAccess: 'Citystars Branch', status: 'Active' },
+      { id: 'stf-4', name: 'Hana Mostafa', email: 'hana@urbancairo.eg', role: 'Manager', branchAccess: '5A by The Waterway', status: 'Active' }
+    ],
     branches: [
       {
         id: 'branch-nasr-city',
@@ -41,7 +59,8 @@ export const INITIAL_STORES = [
         deliveryFeeEgp: 35,
         estimatedDeliveryMins: 35,
         pickupAvailable: true,
-        pickupReadyMins: 45
+        pickupReadyMins: 45,
+        mapsQuery: 'Citystars+Mall+Nasr+City+Cairo'
       },
       {
         id: 'branch-new-cairo',
@@ -57,7 +76,8 @@ export const INITIAL_STORES = [
         deliveryFeeEgp: 45,
         estimatedDeliveryMins: 40,
         pickupAvailable: true,
-        pickupReadyMins: 30
+        pickupReadyMins: 30,
+        mapsQuery: '5A+by+The+Waterway+New+Cairo'
       },
       {
         id: 'branch-maadi',
@@ -73,7 +93,8 @@ export const INITIAL_STORES = [
         deliveryFeeEgp: 50,
         estimatedDeliveryMins: 55,
         pickupAvailable: true,
-        pickupReadyMins: 60
+        pickupReadyMins: 60,
+        mapsQuery: 'Degla+Maadi+Cairo'
       },
       {
         id: 'branch-zamalek',
@@ -89,16 +110,19 @@ export const INITIAL_STORES = [
         deliveryFeeEgp: 0,
         estimatedDeliveryMins: 0,
         pickupAvailable: true,
-        pickupReadyMins: 30
+        pickupReadyMins: 30,
+        mapsQuery: 'Brazil+Street+Zamalek+Cairo'
       }
     ],
     inventoryIntegration: {
       type: 'pos_api',
-      systemName: 'Odoo ERP v16 POS',
+      systemName: 'Odoo ERP v16 Connector (Read-Only)',
       status: 'healthy',
       lastSyncAt: '12 minutes ago',
-      syncMode: 'Real-time Webhook',
-      totalSyncedSkus: 148
+      syncMode: 'Polling (15m) + Webhook Ready',
+      totalSyncedSkus: 148,
+      failedAttempts: 0,
+      validationWarnings: 1
     }
   },
   {
@@ -107,7 +131,21 @@ export const INITIAL_STORES = [
     tagline: '100% Premium Egyptian Cotton Essentials',
     logo: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=200&q=80',
     ownerEmail: 'farah@nilethreads.com',
+    instagram: '@nilethreads.eg',
     status: 'active',
+    subscription: {
+      plan: 'Free Basic Listing',
+      tier: 'free',
+      priceEgp: 0,
+      billingCycle: 'Free',
+      status: 'active',
+      renewsAt: 'N/A',
+      features: ['Public Store Profile', 'Branch Inventory', 'Reserve & Pick Up']
+    },
+    staff: [
+      { id: 'stf-5', name: 'Farah El-Shazly', email: 'farah@nilethreads.com', role: 'Owner', branchAccess: 'All Branches', status: 'Active' },
+      { id: 'stf-6', name: 'Seif El-Din', email: 'seif@nilethreads.com', role: 'Staff', branchAccess: 'Korba Heritage Store', status: 'Active' }
+    ],
     branches: [
       {
         id: 'branch-nt-heliopolis',
@@ -123,7 +161,8 @@ export const INITIAL_STORES = [
         deliveryFeeEgp: 30,
         estimatedDeliveryMins: 30,
         pickupAvailable: true,
-        pickupReadyMins: 30
+        pickupReadyMins: 30,
+        mapsQuery: 'Baghdad+Street+Korba+Heliopolis+Cairo'
       },
       {
         id: 'branch-nt-new-cairo',
@@ -139,16 +178,19 @@ export const INITIAL_STORES = [
         deliveryFeeEgp: 40,
         estimatedDeliveryMins: 45,
         pickupAvailable: true,
-        pickupReadyMins: 40
+        pickupReadyMins: 40,
+        mapsQuery: 'Point+90+Mall+New+Cairo'
       }
     ],
     inventoryIntegration: {
       type: 'csv_upload',
-      systemName: 'FitFind CSV Catalog Ingest',
+      systemName: 'FitFind CSV/Excel Bulk Ingest',
       status: 'healthy',
       lastSyncAt: '2 hours ago',
       syncMode: 'Manual CSV',
-      totalSyncedSkus: 64
+      totalSyncedSkus: 64,
+      failedAttempts: 0,
+      validationWarnings: 0
     }
   }
 ];
@@ -167,11 +209,8 @@ export const INITIAL_PRODUCTS = [
     rating: 4.8,
     reviewCount: 42,
     imageUrl: 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?auto=format&fit=crop&w=800&q=80',
-    additionalImages: [
-      'https://images.unsplash.com/photo-1578587018452-892bacefd3f2?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80'
-    ],
     garmentType: 'top',
+    tryOnSupported: true,
     tags: ['Streetwear', 'Heavyweight', 'Oversized', 'Winter26'],
     viewsCount: 1420,
     tryOnCount: 310,
@@ -183,18 +222,8 @@ export const INITIAL_PRODUCTS = [
         colorName: 'Pitch Black',
         colorHex: '#18181b',
         sku: 'UC-HD-BLK-S',
-        branchStock: {
-          'branch-nasr-city': 5,
-          'branch-new-cairo': 8,
-          'branch-maadi': 2,
-          'branch-zamalek': 4
-        },
-        branchPriceEgp: {
-          'branch-nasr-city': 650,
-          'branch-new-cairo': 650,
-          'branch-maadi': 630,
-          'branch-zamalek': 680
-        }
+        branchStock: { 'branch-nasr-city': 5, 'branch-new-cairo': 8, 'branch-maadi': 2, 'branch-zamalek': 4 },
+        branchPriceEgp: { 'branch-nasr-city': 650, 'branch-new-cairo': 650, 'branch-maadi': 630, 'branch-zamalek': 680 }
       },
       {
         id: 'var-hd-blk-m',
@@ -203,18 +232,8 @@ export const INITIAL_PRODUCTS = [
         colorName: 'Pitch Black',
         colorHex: '#18181b',
         sku: 'UC-HD-BLK-M',
-        branchStock: {
-          'branch-nasr-city': 6,
-          'branch-new-cairo': 4,
-          'branch-maadi': 1,
-          'branch-zamalek': 3
-        },
-        branchPriceEgp: {
-          'branch-nasr-city': 650,
-          'branch-new-cairo': 650,
-          'branch-maadi': 630,
-          'branch-zamalek': 680
-        }
+        branchStock: { 'branch-nasr-city': 6, 'branch-new-cairo': 4, 'branch-maadi': 1, 'branch-zamalek': 3 },
+        branchPriceEgp: { 'branch-nasr-city': 650, 'branch-new-cairo': 650, 'branch-maadi': 630, 'branch-zamalek': 680 }
       },
       {
         id: 'var-hd-blk-l',
@@ -223,18 +242,8 @@ export const INITIAL_PRODUCTS = [
         colorName: 'Pitch Black',
         colorHex: '#18181b',
         sku: 'UC-HD-BLK-L',
-        branchStock: {
-          'branch-nasr-city': 0, // Unmet demand trigger
-          'branch-new-cairo': 1,
-          'branch-maadi': 0,
-          'branch-zamalek': 0
-        },
-        branchPriceEgp: {
-          'branch-nasr-city': 650,
-          'branch-new-cairo': 650,
-          'branch-maadi': 630,
-          'branch-zamalek': 680
-        }
+        branchStock: { 'branch-nasr-city': 0, 'branch-new-cairo': 1, 'branch-maadi': 0, 'branch-zamalek': 0 },
+        branchPriceEgp: { 'branch-nasr-city': 650, 'branch-new-cairo': 650, 'branch-maadi': 630, 'branch-zamalek': 680 }
       },
       {
         id: 'var-hd-blk-xl',
@@ -243,18 +252,8 @@ export const INITIAL_PRODUCTS = [
         colorName: 'Pitch Black',
         colorHex: '#18181b',
         sku: 'UC-HD-BLK-XL',
-        branchStock: {
-          'branch-nasr-city': 3,
-          'branch-new-cairo': 2,
-          'branch-maadi': 0,
-          'branch-zamalek': 1
-        },
-        branchPriceEgp: {
-          'branch-nasr-city': 650,
-          'branch-new-cairo': 650,
-          'branch-maadi': 630,
-          'branch-zamalek': 680
-        }
+        branchStock: { 'branch-nasr-city': 3, 'branch-new-cairo': 2, 'branch-maadi': 0, 'branch-zamalek': 1 },
+        branchPriceEgp: { 'branch-nasr-city': 650, 'branch-new-cairo': 650, 'branch-maadi': 630, 'branch-zamalek': 680 }
       }
     ]
   },
@@ -272,6 +271,7 @@ export const INITIAL_PRODUCTS = [
     reviewCount: 68,
     imageUrl: 'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=800&q=80',
     garmentType: 'top',
+    tryOnSupported: true,
     tags: ['Egyptian Cotton', 'Boxy', 'SummerEssential', 'Breathable'],
     viewsCount: 2180,
     tryOnCount: 480,
@@ -283,14 +283,8 @@ export const INITIAL_PRODUCTS = [
         colorName: 'Desert Sand',
         colorHex: '#d2b48c',
         sku: 'NT-TEE-SAN-M',
-        branchStock: {
-          'branch-nt-heliopolis': 12,
-          'branch-nt-new-cairo': 9
-        },
-        branchPriceEgp: {
-          'branch-nt-heliopolis': 380,
-          'branch-nt-new-cairo': 380
-        }
+        branchStock: { 'branch-nt-heliopolis': 12, 'branch-nt-new-cairo': 9 },
+        branchPriceEgp: { 'branch-nt-heliopolis': 380, 'branch-nt-new-cairo': 380 }
       },
       {
         id: 'var-tee-bg-l',
@@ -299,14 +293,8 @@ export const INITIAL_PRODUCTS = [
         colorName: 'Desert Sand',
         colorHex: '#d2b48c',
         sku: 'NT-TEE-SAN-L',
-        branchStock: {
-          'branch-nt-heliopolis': 8,
-          'branch-nt-new-cairo': 4
-        },
-        branchPriceEgp: {
-          'branch-nt-heliopolis': 380,
-          'branch-nt-new-cairo': 380
-        }
+        branchStock: { 'branch-nt-heliopolis': 8, 'branch-nt-new-cairo': 4 },
+        branchPriceEgp: { 'branch-nt-heliopolis': 380, 'branch-nt-new-cairo': 380 }
       },
       {
         id: 'var-tee-wht-l',
@@ -315,14 +303,8 @@ export const INITIAL_PRODUCTS = [
         colorName: 'Off White',
         colorHex: '#f8fafc',
         sku: 'NT-TEE-WHT-L',
-        branchStock: {
-          'branch-nt-heliopolis': 15,
-          'branch-nt-new-cairo': 11
-        },
-        branchPriceEgp: {
-          'branch-nt-heliopolis': 380,
-          'branch-nt-new-cairo': 380
-        }
+        branchStock: { 'branch-nt-heliopolis': 15, 'branch-nt-new-cairo': 11 },
+        branchPriceEgp: { 'branch-nt-heliopolis': 380, 'branch-nt-new-cairo': 380 }
       }
     ]
   },
@@ -340,6 +322,7 @@ export const INITIAL_PRODUCTS = [
     reviewCount: 29,
     imageUrl: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80',
     garmentType: 'bottom',
+    tryOnSupported: false,
     tags: ['Y2K', 'Cargo', 'Techwear', 'Adjustable'],
     viewsCount: 940,
     tryOnCount: 120,
@@ -351,18 +334,8 @@ export const INITIAL_PRODUCTS = [
         colorName: 'Army Olive',
         colorHex: '#4d5c48',
         sku: 'UC-PNT-OLV-M',
-        branchStock: {
-          'branch-nasr-city': 7,
-          'branch-new-cairo': 5,
-          'branch-maadi': 3,
-          'branch-zamalek': 2
-        },
-        branchPriceEgp: {
-          'branch-nasr-city': 590,
-          'branch-new-cairo': 590,
-          'branch-maadi': 590,
-          'branch-zamalek': 620
-        }
+        branchStock: { 'branch-nasr-city': 7, 'branch-new-cairo': 5, 'branch-maadi': 3, 'branch-zamalek': 2 },
+        branchPriceEgp: { 'branch-nasr-city': 590, 'branch-new-cairo': 590, 'branch-maadi': 590, 'branch-zamalek': 620 }
       },
       {
         id: 'var-pnt-blk-l',
@@ -371,18 +344,8 @@ export const INITIAL_PRODUCTS = [
         colorName: 'Stealth Black',
         colorHex: '#18181b',
         sku: 'UC-PNT-BLK-L',
-        branchStock: {
-          'branch-nasr-city': 1,
-          'branch-new-cairo': 3,
-          'branch-maadi': 0,
-          'branch-zamalek': 0
-        },
-        branchPriceEgp: {
-          'branch-nasr-city': 590,
-          'branch-new-cairo': 590,
-          'branch-maadi': 590,
-          'branch-zamalek': 620
-        }
+        branchStock: { 'branch-nasr-city': 1, 'branch-new-cairo': 3, 'branch-maadi': 0, 'branch-zamalek': 0 },
+        branchPriceEgp: { 'branch-nasr-city': 590, 'branch-new-cairo': 590, 'branch-maadi': 590, 'branch-zamalek': 620 }
       }
     ]
   },
@@ -400,6 +363,7 @@ export const INITIAL_PRODUCTS = [
     reviewCount: 38,
     imageUrl: 'https://images.unsplash.com/photo-1576995853123-5a10305d93c0?auto=format&fit=crop&w=800&q=80',
     garmentType: 'outerwear',
+    tryOnSupported: true,
     tags: ['Denim', 'Vintage', 'AllSeason', 'Durable'],
     viewsCount: 1650,
     tryOnCount: 420,
@@ -411,18 +375,8 @@ export const INITIAL_PRODUCTS = [
         colorName: 'Vintage Blue',
         colorHex: '#4682b4',
         sku: 'UC-JKT-DNM-M',
-        branchStock: {
-          'branch-nasr-city': 4,
-          'branch-new-cairo': 6,
-          'branch-maadi': 2,
-          'branch-zamalek': 3
-        },
-        branchPriceEgp: {
-          'branch-nasr-city': 890,
-          'branch-new-cairo': 890,
-          'branch-maadi': 890,
-          'branch-zamalek': 920
-        }
+        branchStock: { 'branch-nasr-city': 4, 'branch-new-cairo': 6, 'branch-maadi': 2, 'branch-zamalek': 3 },
+        branchPriceEgp: { 'branch-nasr-city': 890, 'branch-new-cairo': 890, 'branch-maadi': 890, 'branch-zamalek': 920 }
       },
       {
         id: 'var-jkt-dnm-l',
@@ -431,18 +385,8 @@ export const INITIAL_PRODUCTS = [
         colorName: 'Vintage Blue',
         colorHex: '#4682b4',
         sku: 'UC-JKT-DNM-L',
-        branchStock: {
-          'branch-nasr-city': 2,
-          'branch-new-cairo': 3,
-          'branch-maadi': 1,
-          'branch-zamalek': 0
-        },
-        branchPriceEgp: {
-          'branch-nasr-city': 890,
-          'branch-new-cairo': 890,
-          'branch-maadi': 890,
-          'branch-zamalek': 920
-        }
+        branchStock: { 'branch-nasr-city': 2, 'branch-new-cairo': 3, 'branch-maadi': 1, 'branch-zamalek': 0 },
+        branchPriceEgp: { 'branch-nasr-city': 890, 'branch-new-cairo': 890, 'branch-maadi': 890, 'branch-zamalek': 920 }
       }
     ]
   },
@@ -460,6 +404,7 @@ export const INITIAL_PRODUCTS = [
     reviewCount: 51,
     imageUrl: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80',
     garmentType: 'footwear',
+    tryOnSupported: false,
     tags: ['Footwear', 'Leather', 'LowTop', 'StreetStyle'],
     viewsCount: 1890,
     tryOnCount: 95,
@@ -471,18 +416,8 @@ export const INITIAL_PRODUCTS = [
         colorName: 'Chalk White & Gum',
         colorHex: '#f1f5f9',
         sku: 'CK-SNK-WHT-42',
-        branchStock: {
-          'branch-nasr-city': 6,
-          'branch-new-cairo': 8,
-          'branch-maadi': 4,
-          'branch-zamalek': 1
-        },
-        branchPriceEgp: {
-          'branch-nasr-city': 950,
-          'branch-new-cairo': 950,
-          'branch-maadi': 950,
-          'branch-zamalek': 980
-        }
+        branchStock: { 'branch-nasr-city': 6, 'branch-new-cairo': 8, 'branch-maadi': 4, 'branch-zamalek': 1 },
+        branchPriceEgp: { 'branch-nasr-city': 950, 'branch-new-cairo': 950, 'branch-maadi': 950, 'branch-zamalek': 980 }
       }
     ]
   },
@@ -500,6 +435,7 @@ export const INITIAL_PRODUCTS = [
     reviewCount: 34,
     imageUrl: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=800&q=80',
     garmentType: 'top',
+    tryOnSupported: true,
     tags: ['PureLinen', 'MandarinCollar', 'Resort', 'Summer'],
     viewsCount: 1120,
     tryOnCount: 290,
@@ -511,14 +447,8 @@ export const INITIAL_PRODUCTS = [
         colorName: 'Crisp White',
         colorHex: '#ffffff',
         sku: 'NT-LIN-WHT-M',
-        branchStock: {
-          'branch-nt-heliopolis': 9,
-          'branch-nt-new-cairo': 6
-        },
-        branchPriceEgp: {
-          'branch-nt-heliopolis': 520,
-          'branch-nt-new-cairo': 520
-        }
+        branchStock: { 'branch-nt-heliopolis': 9, 'branch-nt-new-cairo': 6 },
+        branchPriceEgp: { 'branch-nt-heliopolis': 520, 'branch-nt-new-cairo': 520 }
       },
       {
         id: 'var-lin-olv-l',
@@ -527,14 +457,8 @@ export const INITIAL_PRODUCTS = [
         colorName: 'Sage Green',
         colorHex: '#8fbc8f',
         sku: 'NT-LIN-SGE-L',
-        branchStock: {
-          'branch-nt-heliopolis': 0, // High unmet demand simulated in Heliopolis!
-          'branch-nt-new-cairo': 2
-        },
-        branchPriceEgp: {
-          'branch-nt-heliopolis': 520,
-          'branch-nt-new-cairo': 520
-        }
+        branchStock: { 'branch-nt-heliopolis': 0, 'branch-nt-new-cairo': 2 },
+        branchPriceEgp: { 'branch-nt-heliopolis': 520, 'branch-nt-new-cairo': 520 }
       }
     ]
   }
@@ -592,7 +516,7 @@ export const INITIAL_UNMET_DEMAND = [
     unmetDemandScore: 92,
     currentStock: 0,
     estimatedLostRevenueEgp: 63700,
-    aiRestockRecommendation: 'Critical shortage: 194 searches in Nasr City & Heliopolis with 0 available units. Restock minimum 35 units to capture estimated EGP 63K in weekend sales.',
+    aiRestockRecommendation: 'Repeated searches (194) in Nasr City with 0 available units. Restock minimum 25 units to capture estimated EGP 63.7K.',
     severity: 'high'
   },
   {
@@ -607,7 +531,7 @@ export const INITIAL_UNMET_DEMAND = [
     unmetDemandScore: 84,
     currentStock: 0,
     estimatedLostRevenueEgp: 32240,
-    aiRestockRecommendation: 'Rising interest detected in Heliopolis & New Cairo. Recommend transferring 10 units from central warehouse or increasing production run.',
+    aiRestockRecommendation: 'Rising interest in Heliopolis (Korba) with 0 stock. Transfer 10 units or increase production run.',
     severity: 'high'
   },
   {
@@ -622,7 +546,7 @@ export const INITIAL_UNMET_DEMAND = [
     unmetDemandScore: 68,
     currentStock: 0,
     estimatedLostRevenueEgp: 18880,
-    aiRestockRecommendation: 'Maadi shoppers frequently abandon cart when selecting Size L Black. Rebalance stock from 5A New Cairo branch (3 in stock).',
+    aiRestockRecommendation: 'Maadi shoppers frequently hit 0 stock on Size L Black. Rebalance from 5A New Cairo branch (3 in stock).',
     severity: 'medium'
   }
 ];
@@ -641,7 +565,7 @@ export const INITIAL_DEMO_REQUESTS = [
     supportsDelivery: true,
     status: 'pending',
     submittedAt: 'Today, 2:15 PM',
-    notes: 'Looking to enable in-store pickup reservations across Zamalek and Maadi stores to reduce dressing room queues.'
+    notes: 'Looking to enable Reserve & Pick Up across Zamalek and Maadi stores.'
   },
   {
     id: 'demo-req-102',
@@ -657,6 +581,94 @@ export const INITIAL_DEMO_REQUESTS = [
     status: 'approved',
     submittedAt: 'Yesterday, 11:30 AM',
     inviteToken: 'tok_ff_basha_9921',
-    notes: 'Approved by FitFind Admin. Store Owner invite dispatched.'
+    notes: 'Business verified during onboarding. Store Owner invite dispatched.'
+  }
+];
+
+export const INITIAL_QUESTIONS = [
+  {
+    id: 'qa-1',
+    productId: 'prod-oversized-black-hoodie',
+    productName: 'Heavyweight Raw Edge Oversized Hoodie',
+    storeId: 'store-urban-cairo',
+    customerName: 'Mariam H.',
+    question: 'Does the 480 GSM hoodie shrink after the first cold wash, or is it pre-shrunk?',
+    answer: 'Hi Mariam! All our French Terry hoodies are enzyme-washed and pre-shrunk in Cairo before finishing, so sizing stays true.',
+    status: 'answered',
+    createdAt: '3 hours ago'
+  },
+  {
+    id: 'qa-2',
+    productId: 'prod-denim-jacket-washed',
+    productName: 'Vintage Stone-Washed Trucker Denim Jacket',
+    storeId: 'store-urban-cairo',
+    customerName: 'Ziad M.',
+    question: 'Can I reserve both Size M and Size L at Citystars Branch to try both in the fitting room?',
+    answer: null,
+    status: 'pending',
+    createdAt: '25 mins ago'
+  }
+];
+
+export const INITIAL_COMMISSIONS = [
+  {
+    id: 'com-101',
+    saleId: 'sale-901',
+    reservationCode: 'FF-RES-3104',
+    storeId: 'store-urban-cairo',
+    storeName: 'Urban Cairo Apparel',
+    branchName: 'Citystars Branch',
+    reservedValueEgp: 1540,
+    actualPurchasedEgp: 890,
+    commissionRate: 0.08,
+    commissionAmountEgp: 71.2,
+    status: 'pending', // 14-day return buffer
+    bufferEndsIn: '11 days',
+    createdAt: '3 days ago',
+    outcome: 'Partial Purchase (1 of 2 items)'
+  },
+  {
+    id: 'com-102',
+    saleId: 'sale-882',
+    reservationCode: 'FF-RES-2891',
+    storeId: 'store-urban-cairo',
+    storeName: 'Urban Cairo Apparel',
+    branchName: '5A by The Waterway',
+    reservedValueEgp: 650,
+    actualPurchasedEgp: 650,
+    commissionRate: 0.08,
+    commissionAmountEgp: 52.0,
+    status: 'due',
+    bufferEndsIn: 'Buffer completed',
+    createdAt: '16 days ago',
+    outcome: 'Full Purchase'
+  },
+  {
+    id: 'com-103',
+    saleId: 'sale-840',
+    reservationCode: 'FF-RES-2510',
+    storeId: 'store-nile-threads',
+    storeName: 'Nile Threads & Co.',
+    branchName: 'Korba Heritage Store',
+    reservedValueEgp: 900,
+    actualPurchasedEgp: 900,
+    commissionRate: 0.08,
+    commissionAmountEgp: 72.0,
+    status: 'settled',
+    bufferEndsIn: 'Settled',
+    createdAt: '24 days ago',
+    outcome: 'Full Purchase'
+  }
+];
+
+export const INITIAL_DISPUTES = [
+  {
+    id: 'dsp-201',
+    type: 'Return Commission Adjustment',
+    storeName: 'Urban Cairo Apparel',
+    reference: 'FF-RES-2710',
+    description: 'Customer returned defective zipper jacket within 14-day window; commission EGP 71.20 flagged for reversal.',
+    status: 'open',
+    createdAt: '4 hours ago'
   }
 ];
