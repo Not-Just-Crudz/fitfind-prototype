@@ -1,5 +1,3 @@
 {
-  "buildCommand": "cd fitfind-app && npm install && npm run build",
-  "outputDirectory": "fitfind-app/dist",
-  "framework": "vite"
+  "cleanUrls": true
 }

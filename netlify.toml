@@ -1,8 +1,2 @@
 [build]
-  command = "cd fitfind-app && npm install && npm run build"
-  publish = "fitfind-app/dist"
-
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  publish = "."
